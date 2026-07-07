@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تسجيل الدخول - ترشيد الطاقة</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        font-family: "Segoe UI", sans-serif;
+      }
+      .auth-card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 450px;
+        margin: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="auth-card">
+        <h3 class="text-center text-success fw-bold mb-4">بيانات الطالب</h3>
+        <form onsubmit="saveData(event)">
+          <div class="mb-3">
+            <label class="form-label">الاسم الرباعي</label>
+            <input
+              type="text"
+              name="fullName"
+              class="form-control"
+              placeholder="اكتب اسمك هنا"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">الرقم الجامعي</label>
+            <input
+              type="text"
+              name="uniID"
+              class="form-control"
+              placeholder="كود الطالب"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">الرقم القومي</label>
+            <input
+              type="text"
+              name="natID"
+              class="form-control"
+              maxlength="14"
+              placeholder="14 رقم"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-success w-100 fw-bold">
+            دخول التطبيق
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      function saveData(e) {
+        e.preventDefault();
+
+        const fullName = document.querySelector('input[name="fullName"]').value;
+        const uniID = document.querySelector('input[name="uniID"]').value;
+        const natID = document.querySelector('input[name="natID"]').value;
+
+        localStorage.setItem("fullName", fullName);
+        localStorage.setItem("uniID", uniID);
+        localStorage.setItem("natID", natID);
+
+        window.location.href = "dashboard.html";
+      }
+    </script>
+  </body>
+</html>
